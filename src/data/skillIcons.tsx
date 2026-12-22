@@ -470,6 +470,42 @@ export function BrandLogo({ name }: { name: string }) {
         </svg>
       );
 
+    case "lovable":
+      return (
+        <svg viewBox="0 0 24 24" width={22} height={22} fill="none" aria-label="Lovable" className="shrink-0 drop-shadow-[0_1px_3px_rgba(236,72,153,0.35)]">
+          <defs>
+            <linearGradient id="lovable-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FF5E62" />
+              <stop offset="50%" stopColor="#EC4899" />
+              <stop offset="100%" stopColor="#6366F1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M12 21.1C11.7 21.1 11.4 21 11.1 20.8C6.6 17.5 3 13.9 3 9.4C3 6.2 5.4 3.6 8.5 3.6C10.1 3.6 11.5 4.4 12 5.4C12.5 4.4 13.9 3.6 15.5 3.6C18.6 3.6 21 6.2 21 9.4C21 13.9 17.4 17.5 12.9 20.8C12.6 21 12.3 21.1 12 21.1Z"
+            fill="url(#lovable-grad)"
+          />
+          <circle cx="8.8" cy="8.6" r="1.3" fill="#FFFFFF" fillOpacity="0.45" />
+        </svg>
+      );
+
+    case "canva":
+      return (
+        <svg viewBox="0 0 24 24" width={22} height={22} fill="none" aria-label="Canva" className="shrink-0 drop-shadow-[0_1px_3px_rgba(0,196,204,0.38)]">
+          <defs>
+            <linearGradient id="canva-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#00C4CC" />
+              <stop offset="60%" stopColor="#3B82F6" />
+              <stop offset="100%" stopColor="#7D2AE8" />
+            </linearGradient>
+          </defs>
+          <circle cx="12" cy="12" r="11" fill="url(#canva-grad)" />
+          <path
+            d="M15.4 14.3c-.6.8-1.7 1.4-2.9 1.4-2.1 0-3.6-1.5-3.6-3.7s1.5-3.7 3.6-3.7c1.2 0 2.2.5 2.8 1.3l-1.5 1.1c-.4-.5-.8-.7-1.4-.7-1.1 0-1.8.8-1.8 2s.7 2 1.8 2c.6 0 1.1-.3 1.5-.8l1.5 1.1z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      );
+
     default:
       return null;
   }

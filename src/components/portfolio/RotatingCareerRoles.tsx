@@ -19,7 +19,6 @@ export function RotatingCareerRoles() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    // Check if user has reduced-motion preference
     if (typeof window !== "undefined") {
       const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       setReducedMotion(mediaQuery.matches);
@@ -40,7 +39,7 @@ export function RotatingCareerRoles() {
       } else {
         setIndex((prev) => (prev + 1) % ROLES.length);
       }
-    }, 2200);
+    }, 2400);
 
     return () => clearInterval(timer);
   }, [reducedMotion]);
@@ -50,30 +49,28 @@ export function RotatingCareerRoles() {
   return (
     <div
       aria-label={`Open to opportunities in: ${currentRole}`}
-      className="mt-3.5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-sky-200/60 bg-gradient-to-r from-sky-50/70 via-white/60 to-indigo-50/60 px-3.5 py-1.5 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.9),0_4px_16px_-4px_rgba(45,65,95,0.08)] backdrop-blur-xl sm:gap-2.5 sm:px-4 sm:py-2"
+      className="surface-cyan mt-4 inline-flex max-w-full items-center gap-2.5 rounded-full px-3.5 py-1.5 sm:mt-5 sm:px-4 sm:py-2"
     >
-      {/* Subtle pulsing indicator */}
+      {/* Subtle live availability dot */}
       <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
-        <span className="absolute h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
-        <span className="relative h-2 w-2 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-[0_0_6px_rgba(56,189,248,0.7)]" />
+        <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-55" />
+        <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-600" />
       </span>
 
-      {/* Small static label */}
-      <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground sm:text-xs">
-        OPEN TO OPPORTUNITIES IN
+      <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#0b4f7c] sm:text-[11px]">
+        <span className="sm:hidden">Open to</span>
+        <span className="hidden sm:inline">Open to</span>
       </span>
 
-      <span className="hidden font-mono text-xs text-sky-300/80 sm:inline" aria-hidden="true">
-        ·
-      </span>
+      <span className="h-3.5 w-px shrink-0 bg-sky-500/45" aria-hidden="true" />
 
-      {/* Animated Job Title Display */}
+      {/* Animated role title */}
       <div
-        className="relative h-6 min-w-[160px] overflow-hidden sm:min-w-[215px]"
+        className="relative h-5 min-w-0 flex-1 overflow-hidden sm:h-[22px] sm:min-w-[185px] sm:flex-none"
         aria-live="polite"
       >
         <span
-          className={`block text-xs font-bold tracking-tight text-foreground sm:text-sm md:text-[0.9375rem] ${
+          className={`block truncate text-[0.8125rem] font-semibold leading-5 tracking-tight text-sky-950 sm:text-[0.875rem] sm:leading-[22px] ${
             reducedMotion
               ? ""
               : `transition-all duration-300 ease-out ${
@@ -87,9 +84,8 @@ export function RotatingCareerRoles() {
         </span>
       </div>
 
-      {/* Subtle sequence progress indicator */}
       <span
-        className="hidden rounded-md border border-sky-200/50 bg-white/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-900 shadow-2xs md:inline-block"
+        className="hidden shrink-0 font-mono text-[10px] font-medium text-muted-foreground/80 min-[380px]:inline"
         aria-hidden="true"
       >
         {String(index + 1).padStart(2, "0")}/{String(ROLES.length).padStart(2, "0")}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** Shared page container: one content width and one horizontal rhythm for every section. */
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 md:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 ${className}`}>{children}</div>;
 }
 
 export function SectionHead({
@@ -19,13 +19,23 @@ export function SectionHead({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-      <div className="max-w-2xl">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 id={`${id}-title`} className="mt-2 text-3xl md:text-[2.5rem]">
+    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 sm:gap-y-4">
+      <div className="min-w-0 max-w-2xl">
+        <p className="eyebrow inline-flex items-center gap-2 text-[0.6875rem] font-bold tracking-[0.12em] text-[#0369a1] sm:text-xs">
+          <span aria-hidden className="h-[1.5px] w-5 rounded-full bg-[#0284c7]" />
+          <span>{eyebrow}</span>
+        </p>
+        <h2
+          id={`${id}-title`}
+          className="mt-2 text-[1.6rem] font-bold leading-[1.1] tracking-[-0.03em] text-[#0c2340] sm:mt-2.5 sm:text-4xl md:text-[2.65rem]"
+        >
           {title}
         </h2>
-        {intro && <p className="mt-3 text-lg text-muted-foreground">{intro}</p>}
+        {intro && (
+          <p className="mt-2 max-w-xl text-[0.875rem] leading-relaxed text-[#2c4565] sm:mt-3 sm:text-[1.025rem]">
+            {intro}
+          </p>
+        )}
       </div>
       {action}
     </div>
@@ -37,8 +47,8 @@ export function Chip({ children, strong = false }: { children: ReactNode; strong
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-1 text-[0.75rem] font-semibold leading-none transition-colors ${
         strong
-          ? "bg-foreground text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_6px_rgba(20,30,50,0.2)]"
-          : "glass-veil text-foreground/85 hover:bg-white/90"
+          ? "bg-gradient-to-r from-[#0c2340] to-[#075985] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_10px_-2px_rgba(12,35,64,0.3)]"
+          : "border border-sky-400/45 bg-sky-200/65 text-[#082f49] shadow-2xs hover:bg-sky-200/95"
       }`}
     >
       {children}

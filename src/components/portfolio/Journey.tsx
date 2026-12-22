@@ -1,11 +1,8 @@
 import { useState } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
-  Award,
   Code2,
   Compass,
-  CornerDownRight,
   GraduationCap,
   Mail,
   Palette,
@@ -13,579 +10,212 @@ import {
   Sparkles,
   Trophy,
 } from "lucide-react";
-import { MILESTONES, type Milestone } from "@/data/milestonesData";
+import { MILESTONES } from "@/data/milestonesData";
 import { Container, SectionHead } from "./Section";
 
-/** Filter stage options */
-type StageFilter = "all" | "academic" | "building" | "recognition";
+type StageFilter = "all" | "foundations" | "building" | "horizon";
 
-interface MilestoneConfig {
-  icon: typeof GraduationCap;
-  chapter: string;
-  number: string;
-  iconBg: string;
-  iconColor: string;
-  categoryTag: string;
-  cardVariant: "standard" | "emerald" | "amber";
-  tintClass: string;
-  badge?: {
-    text: string;
-    style: string;
-  };
-  personalNote?: string;
-  metrics?: string[];
-}
-
-const MILESTONE_CONFIGS: Record<string, MilestoneConfig> = {
+const CONFIGS: Record<
+  string,
+  {
+    icon: typeof GraduationCap;
+    stage: Exclude<StageFilter, "all">;
+    tint: string;
+    iconBox: string;
+    dot: string;
+    note: string;
+  }
+> = {
   foundation: {
     icon: GraduationCap,
-    chapter: "Chapter 01",
-    number: "01",
-    iconBg: "bg-sky-500/15 border-sky-400/35",
-    iconColor: "text-sky-700",
-    categoryTag: "Undergraduate Foundations",
-    cardVariant: "standard",
-    tintClass: "bg-gradient-to-br from-sky-50/70 via-white/35 to-blue-50/45 border-sky-300/60 shadow-[0_6px_20px_-4px_rgba(14,165,233,0.1)]",
-    personalNote: "Where computational thinking and database architecture first clicked.",
+    stage: "foundations",
+    tint: "surface-ice",
+    iconBox: "bg-sky-200/90 text-[#075985] border-sky-400/60",
+    dot: "bg-sky-600 shadow-[0_0_12px_rgba(2,132,199,0.65)]",
+    note: "Where computational thinking and database architecture first clicked.",
   },
   mca: {
     icon: Code2,
-    chapter: "Chapter 01",
-    number: "02",
-    iconBg: "bg-indigo-500/15 border-indigo-400/35",
-    iconColor: "text-indigo-700",
-    categoryTag: "Master's Degree · Current",
-    cardVariant: "standard",
-    tintClass: "bg-gradient-to-br from-indigo-50/70 via-white/35 to-purple-50/45 border-indigo-300/60 shadow-[0_6px_20px_-4px_rgba(99,102,241,0.1)]",
-    personalNote: "Bridging core computer science rigor with software architecture principles.",
+    stage: "foundations",
+    tint: "surface-cobalt",
+    iconBox: "bg-indigo-200/90 text-[#312e81] border-indigo-400/60",
+    dot: "bg-indigo-600 shadow-[0_0_12px_rgba(79,70,229,0.65)]",
+    note: "Deepening systems rigor while keeping people at the center of every screen.",
   },
   design: {
     icon: Palette,
-    chapter: "Chapter 02",
-    number: "03",
-    iconBg: "bg-purple-500/15 border-purple-400/35",
-    iconColor: "text-purple-700",
-    categoryTag: "The Empathy Awakening",
-    cardVariant: "standard",
-    tintClass: "bg-gradient-to-br from-pink-50/70 via-white/35 to-purple-50/45 border-pink-300/60 shadow-[0_6px_20px_-4px_rgba(217,70,239,0.1)]",
-    badge: {
-      text: "Key Turning Point ✦",
-      style: "bg-purple-500/15 text-purple-800 border-purple-300/60 font-semibold",
-    },
-    personalNote: "“Clean code is only half the job — software must feel clear and welcoming.”",
+    stage: "building",
+    tint: "surface-blush",
+    iconBox: "bg-pink-200/90 text-[#831843] border-pink-400/60",
+    dot: "bg-pink-600 shadow-[0_0_12px_rgba(219,39,119,0.6)]",
+    note: "The shift from asking “does it compile?” to “does it feel clear?”",
   },
   building: {
     icon: Rocket,
-    chapter: "Chapter 02",
-    number: "04",
-    iconBg: "bg-emerald-500/15 border-emerald-400/35",
-    iconColor: "text-emerald-700",
-    categoryTag: "Live Production Software",
-    cardVariant: "emerald",
-    tintClass: "bg-gradient-to-br from-emerald-50/70 via-white/35 to-teal-50/45 border-emerald-300/60 shadow-[0_6px_20px_-4px_rgba(16,185,129,0.1)]",
-    badge: {
-      text: "4 Deployed Products 🚀",
-      style: "bg-emerald-500/15 text-emerald-900 border-emerald-400/60 font-semibold",
-    },
-    personalNote: "Moving beyond tutorials to ship real interactive React applications to users.",
-    metrics: ["Your Life in Receipts", "Mood Money", "The First Week", "Udyog Mitra"],
+    stage: "building",
+    tint: "surface-teal",
+    iconBox: "bg-teal-200/90 text-[#115e59] border-teal-500/55",
+    dot: "bg-teal-600 shadow-[0_0_12px_rgba(13,148,136,0.6)]",
+    note: "Moving past tutorials to ship real interactive products on the web.",
   },
   hackathon: {
     icon: Trophy,
-    chapter: "Chapter 03",
-    number: "05",
-    iconBg: "bg-amber-500/20 border-amber-400/40",
-    iconColor: "text-amber-800",
-    categoryTag: "Competitive Podiums",
-    cardVariant: "amber",
-    tintClass: "bg-gradient-to-br from-amber-50/75 via-white/35 to-yellow-50/50 border-amber-300/60 shadow-[0_6px_20px_-4px_rgba(245,158,11,0.1)]",
-    badge: {
-      text: "Top-10 & Runner-Up 🏆",
-      style: "bg-amber-500/20 text-amber-950 border-amber-400/70 font-bold",
-    },
-    personalNote: "Validated problem-solving speed, high-fidelity UI execution, and team resilience.",
-    metrics: [
-      "1st Runner-Up (NexaForge)",
-      "Rank 6th · 96/100 (Prompt Run)",
-      "Rank #28 (WebRush)",
-      "ISRO Hackathon",
-    ],
+    stage: "horizon",
+    tint: "surface-amber",
+    iconBox: "bg-amber-200/90 text-amber-950 border-amber-500/55",
+    dot: "bg-amber-600 shadow-[0_0_12px_rgba(217,119,6,0.6)]",
+    note: "Learning to frame sharp problems and ship calm interfaces under pressure.",
   },
   next: {
     icon: Compass,
-    chapter: "Chapter 03",
-    number: "06",
-    iconBg: "bg-cyan-500/15 border-cyan-400/35",
-    iconColor: "text-cyan-700",
-    categoryTag: "Frontier Focus",
-    cardVariant: "standard",
-    tintClass: "bg-gradient-to-br from-cyan-50/70 via-white/35 to-sky-50/45 border-cyan-300/60 shadow-[0_6px_20px_-4px_rgba(6,182,212,0.1)]",
-    badge: {
-      text: "Current Focus · Active",
-      style: "bg-cyan-500/15 text-cyan-900 border-cyan-400/60 font-semibold",
-    },
-    personalNote: "Designing AccessGap & Udyog Mitra at the intersection of AI, voice, and vernacular UX.",
+    stage: "horizon",
+    tint: "surface-cyan",
+    iconBox: "bg-cyan-200/90 text-[#155e75] border-cyan-500/55",
+    dot: "bg-cyan-600 shadow-[0_0_12px_rgba(8,145,178,0.6)]",
+    note: "Exploring voice-first, vernacular, and accessible AI product experiences.",
   },
 };
 
-// 3 logical pairs for the connected zigzag desktop layout
-interface MilestonePair {
-  left: Milestone;
-  right: Milestone;
-  turnaroundNote: string;
-  stageKey: "academic" | "building" | "recognition";
-}
-
-const PAIRS: MilestonePair[] = [
-  {
-    left: MILESTONES[0],
-    right: MILESTONES[1],
-    turnaroundNote: "Turning Point: Discovering Empathy in Software ↴",
-    stageKey: "academic",
-  },
-  {
-    left: MILESTONES[2],
-    right: MILESTONES[3],
-    turnaroundNote: "Sprinting: Testing Products Under Competitive Pressure ↴",
-    stageKey: "building",
-  },
-  {
-    left: MILESTONES[4],
-    right: MILESTONES[5],
-    turnaroundNote: "The Horizon: Leading into AI Product Design ↴",
-    stageKey: "recognition",
-  },
+const FILTERS: { id: StageFilter; label: string }[] = [
+  { id: "all", label: "All (6)" },
+  { id: "foundations", label: "Foundations" },
+  { id: "building", label: "Design & Build" },
+  { id: "horizon", label: "Awards & Next" },
 ];
 
 export function Journey() {
   const [filter, setFilter] = useState<StageFilter>("all");
-  const [activeMilestoneId, setActiveMilestoneId] = useState<string | null>(null);
-
-  // Filtered pairs based on selected stage filter
-  const visiblePairs = PAIRS.filter((pair) => {
-    if (filter === "all") return true;
-    return pair.stageKey === filter;
-  });
+  const visible = MILESTONES.filter(
+    (m) => filter === "all" || CONFIGS[m.id]?.stage === filter,
+  );
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative py-8 md:py-12">
+    <section id="journey" aria-labelledby="journey-title" className="relative py-10 sm:py-14 md:py-16">
       <Container>
-        {/* Section Header */}
         <SectionHead
           id="journey"
-          eyebrow="Experience & evolution"
-          title="The road so far"
-          intro="A builder's journey tracing computer applications fundamentals, human-centered UI/UX awakening, 4 shipped React apps, competitive hackathon podiums, and the path to AI Product Design."
+          eyebrow="My Journey"
+          title={
+            <>
+              The road{" "}
+              <span className="font-editorial bg-gradient-to-r from-cyan-700 via-sky-700 to-indigo-700 bg-clip-text font-normal text-transparent">
+                so far
+              </span>
+            </>
+          }
+          intro="From computer applications roots to design systems, shipped apps, and AI product work."
+          action={
+            <div
+              role="group"
+              aria-label="Filter journey chapters"
+              className="surface-ice no-scrollbar flex w-full items-center gap-1 overflow-x-auto rounded-full p-1 sm:inline-flex sm:w-auto"
+            >
+              {FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={filter === f.id}
+                  onClick={() => setFilter(f.id)}
+                  className={`min-h-[34px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-semibold transition-all sm:min-h-0 sm:py-1.5 ${
+                    filter === f.id
+                      ? "bg-gradient-to-r from-[#0c2340] to-[#075985] text-white shadow-sm"
+                      : "text-[#264162] hover:bg-sky-200/60 hover:text-[#0c2340]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          }
         />
 
-        {/* Quick Glance Key Metrics Bar (Light Pastel Glass Tint) */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-sky-200/50 bg-gradient-to-r from-sky-50/50 via-white/30 to-indigo-50/40 px-4 py-2 text-xs text-foreground/85 shadow-xs backdrop-blur-md">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-sky-500" />
-            <span className="font-semibold text-foreground">Academic Base:</span>
-            <span>BBA-CA & MCA (SIEM)</span>
-          </div>
-          <span className="hidden text-foreground/30 sm:inline" aria-hidden="true">
-            ·
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="font-semibold text-foreground">Shipped Code:</span>
-            <span>4 Deployed React Products</span>
-          </div>
-          <span className="hidden text-foreground/30 sm:inline" aria-hidden="true">
-            ·
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-amber-500" />
-            <span className="font-semibold text-foreground">Track Record:</span>
-            <span>1st Runner-Up & Top-10 Finalist</span>
-          </div>
-          <span className="hidden text-foreground/30 sm:inline" aria-hidden="true">
-            ·
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-cyan-500" />
-            <span className="font-semibold text-foreground">Next Horizon:</span>
-            <span>AI Product Design & Multimodal UI</span>
-          </div>
-        </div>
+        {/* Colorful Translucent Milestone Cards in 2-Column Editorial Grid */}
+        <ol className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2">
+          {visible.map((milestone) => {
+            const globalIdx = MILESTONES.findIndex((m) => m.id === milestone.id);
+            const cfg = CONFIGS[milestone.id] ?? CONFIGS.foundation;
+            const Icon = cfg.icon;
 
-        {/* Interactive Stage Navigator / Filter & Quick Waypoint Scrubber */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div
-            role="tablist"
-            aria-label="Filter journey stages"
-            className="inline-flex rounded-xl bg-white/45 p-1 backdrop-blur-md border border-sky-200/50 shadow-xs"
-          >
-            <button
-              role="tab"
-              aria-selected={filter === "all"}
-              onClick={() => setFilter("all")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                filter === "all"
-                  ? "bg-white text-foreground shadow-xs"
-                  : "text-foreground/70 hover:text-foreground hover:bg-white/50"
-              }`}
-            >
-              Full Journey (6)
-            </button>
-            <button
-              role="tab"
-              aria-selected={filter === "academic"}
-              onClick={() => setFilter("academic")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                filter === "academic"
-                  ? "bg-white text-foreground shadow-xs"
-                  : "text-foreground/70 hover:text-foreground hover:bg-white/50"
-              }`}
-            >
-              01–02 Academic Roots
-            </button>
-            <button
-              role="tab"
-              aria-selected={filter === "building"}
-              onClick={() => setFilter("building")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                filter === "building"
-                  ? "bg-white text-foreground shadow-xs"
-                  : "text-foreground/70 hover:text-foreground hover:bg-white/50"
-              }`}
-            >
-              03–04 Design & Shipped Apps
-            </button>
-            <button
-              role="tab"
-              aria-selected={filter === "recognition"}
-              onClick={() => setFilter("recognition")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                filter === "recognition"
-                  ? "bg-white text-foreground shadow-xs"
-                  : "text-foreground/70 hover:text-foreground hover:bg-white/50"
-              }`}
-            >
-              05–06 Hackathons & AI Horizon
-            </button>
-          </div>
-
-          {/* Quick Waypoint Scrubber Nodes */}
-          <div className="hidden lg:flex items-center gap-1.5 text-xs font-mono font-semibold text-foreground/70">
-            <span className="text-[0.6875rem] text-muted-foreground mr-1 font-sans">Trail:</span>
-            {MILESTONES.map((m, idx) => {
-              const isSelected = activeMilestoneId === m.id;
-              return (
-                <button
-                  key={m.id}
-                  onClick={() => setActiveMilestoneId(isSelected ? null : m.id)}
-                  onMouseEnter={() => setActiveMilestoneId(m.id)}
-                  onMouseLeave={() => setActiveMilestoneId(null)}
-                  className={`h-6 w-6 rounded-md border text-[0.6875rem] transition-all duration-200 flex items-center justify-center ${
-                    isSelected
-                      ? "border-sky-400 bg-sky-500 text-white shadow-xs scale-105"
-                      : "border-white/40 bg-white/30 text-foreground/75 hover:bg-white/60 hover:text-foreground"
-                  }`}
-                  aria-label={`Jump to milestone 0${idx + 1}: ${m.title}`}
+            return (
+              <li key={milestone.id} className="min-w-0">
+                <article
+                  className={`group glass-edge flex h-full flex-col justify-between rounded-[1.75rem] p-5 transition-all duration-300 hover:-translate-y-1 sm:p-6 ${cfg.tint}`}
                 >
-                  {`0${idx + 1}`}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Compact Connected Roadmap Canvas */}
-        <div className="relative mt-8">
-          {/* Mobile Vertical Route Line */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-[15px] top-4 bottom-8 -translate-x-1/2 w-[2px] bg-gradient-to-b from-sky-400 via-purple-300 via-emerald-400 to-amber-400 opacity-70 md:hidden"
-          />
-
-          <div className="space-y-6 md:space-y-5">
-            {visiblePairs.map((pair, pairIdx) => {
-              const isLeftActive = activeMilestoneId === pair.left.id;
-              const isRightActive = activeMilestoneId === pair.right.id;
-              const isBridgeActive = isLeftActive || isRightActive;
-
-              return (
-                <div key={pairIdx} className="space-y-3 md:space-y-4">
-                  {/* 2-Column Row for Desktop / Stack for Mobile */}
-                  <div className="relative grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 md:gap-7 items-stretch">
-                    {/* Desktop Horizontal Route Bridge connecting paired cards */}
-                    <div
-                      aria-hidden
-                      className={`pointer-events-none absolute left-[calc(50%-2rem)] right-[calc(50%-2rem)] top-1/2 -translate-y-1/2 hidden md:block h-[2px] transition-all duration-300 z-10 ${
-                        isBridgeActive
-                          ? "bg-gradient-to-r from-sky-500 via-indigo-500 to-sky-500 shadow-[0_0_8px_rgba(56,189,248,0.6)]"
-                          : "bg-gradient-to-r from-sky-400/70 via-indigo-400/80 to-sky-400/70"
-                      }`}
-                    />
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center justify-center z-20"
-                    >
-                      <span
-                        className={`glass-journey-pill flex h-6 w-6 items-center justify-center rounded-full text-sky-700 shadow-xs border transition-all duration-300 ${
-                          isBridgeActive
-                            ? "border-sky-400 bg-white text-sky-600 scale-110 shadow-sm"
-                            : "border-white/60 bg-white/70"
-                        }`}
-                      >
-                        <ArrowRight size={12} strokeWidth={2.5} />
-                      </span>
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border shadow-2xs ${cfg.iconBox}`}
+                        >
+                          <Icon size={16} />
+                        </span>
+                        <div>
+                          <p className="font-mono text-[11px] font-bold text-[#0c2340]">
+                            {String(globalIdx + 1).padStart(2, "0")} · {milestone.period}
+                          </p>
+                          <p className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#2c4565]">
+                            {milestone.tag}
+                          </p>
+                        </div>
+                      </div>
+                      <span className={`h-2.5 w-2.5 rounded-full ${cfg.dot}`} aria-hidden />
                     </div>
 
-                    {/* Left Column Milestone */}
-                    <div className="relative pl-8 md:pl-0">
-                      {/* Mobile Node Dot */}
-                      <span
-                        aria-hidden
-                        className={`absolute left-[7px] top-6 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-white transition-colors duration-200 shadow-xs md:hidden ${
-                          isLeftActive ? "bg-sky-600 scale-110" : "bg-sky-500"
-                        }`}
-                      />
-                      <MilestoneCard
-                        milestone={pair.left}
-                        isActive={isLeftActive}
-                        onFocusChange={(active) =>
-                          setActiveMilestoneId(active ? pair.left.id : null)
-                        }
-                      />
-                    </div>
-
-                    {/* Right Column Milestone */}
-                    <div className="relative pl-8 md:pl-0">
-                      {/* Mobile Node Dot */}
-                      <span
-                        aria-hidden
-                        className={`absolute left-[7px] top-6 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-white transition-colors duration-200 shadow-xs md:hidden ${
-                          isRightActive ? "bg-indigo-600 scale-110" : "bg-indigo-500"
-                        }`}
-                      />
-                      <MilestoneCard
-                        milestone={pair.right}
-                        isActive={isRightActive}
-                        onFocusChange={(active) =>
-                          setActiveMilestoneId(active ? pair.right.id : null)
-                        }
-                      />
-                    </div>
+                    <h3 className="mt-4 text-xl font-bold tracking-tight text-[#0c2340]">
+                      {milestone.title}
+                    </h3>
+                    <p className="mt-2 text-[0.89rem] leading-relaxed text-[#1e3a5f]">
+                      {milestone.summary}
+                    </p>
+                    <p className="font-editorial mt-2.5 text-[0.94rem] text-[#075985]">
+                      {cfg.note}
+                    </p>
                   </div>
 
-                  {/* Desktop Downward Directional Turnaround Path between Rows */}
-                  {pairIdx < visiblePairs.length - 1 && (
-                    <div
-                      aria-hidden
-                      className="pointer-events-none hidden md:flex items-center justify-between px-6 py-1.5 text-xs text-muted-foreground/80"
-                    >
-                      <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-white/30 to-sky-300/30" />
-                      <div className="flex items-center gap-2 px-3 text-[0.75rem] font-medium text-sky-800">
-                        <span className="italic">{pair.turnaroundNote}</span>
-                        <CornerDownRight size={14} className="text-sky-600" />
-                      </div>
-                      <span className="h-[1.5px] w-12 bg-gradient-to-r from-sky-300/30 to-transparent" />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-500/20 pt-3 text-xs">
+                    <span className="font-semibold text-[#2c4565]">
+                      {milestone.points.join(" · ")}
+                    </span>
+                    {milestone.link && (
+                      <a
+                        href={milestone.link.href}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full border border-sky-400/55 bg-white/85 px-3 py-1 font-bold text-[#082f49] shadow-2xs transition-colors hover:bg-white"
+                      >
+                        <span>{milestone.link.label}</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+
+        {/* Luminous Next Destination Glass Banner */}
+        <div className="surface-cyan glass-edge mt-8 flex flex-col justify-between gap-5 rounded-[1.85rem] p-6 sm:mt-10 sm:p-8 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0e7490]">
+              <Sparkles size={13} />
+              Next Destination
+            </p>
+            <h3 className="mt-1.5 text-xl font-bold tracking-tight text-[#0c2340] sm:text-2xl">
+              AI Product Design &amp; Multimodal Interfaces
+            </h3>
+            <p className="mt-2 text-[0.9rem] leading-relaxed text-[#1e3a5f]">
+              Seeking AI Product Design, Product Design, and UI/UX internships where expressive design craft, accessibility, and AI workflows meet real users.
+            </p>
           </div>
-        </div>
-
-        {/* Thoughtful Compact Destination & Closing Bridge */}
-        <div className="mt-7 md:mt-9">
-          <div className="relative overflow-hidden rounded-3xl border border-cyan-300/60 bg-gradient-to-br from-cyan-50/65 via-white/40 to-indigo-50/50 p-5 sm:p-7 shadow-lg backdrop-blur-2xl transition-all duration-300">
-            {/* Top specular highlight */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/90 to-transparent"
-            />
-
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-800">
-                  <Sparkles size={14} className="text-cyan-600 shrink-0" />
-                  <span>Next Destination · The Road Ahead</span>
-                </div>
-                <h3 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-foreground">
-                  AI Product Design & Multimodal Interfaces
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-foreground/85">
-                  Building at the frontier of generative AI, voice-first vernacular UX, and
-                  accessibility. I focus on making complex technologies intuitive and dependable for
-                  real people — through rigorous Figma systems, clickable prototypes, and
-                  production React code.
-                </p>
-              </div>
-
-              {/* Action Buttons to Existing Destinations */}
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <a
-                  href="#work"
-                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-foreground/90 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                >
-                  <Rocket size={14} />
-                  <span>Explore Shipped Work</span>
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/60 bg-white/60 px-4 py-2 text-xs sm:text-sm font-semibold text-foreground transition-all duration-200 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 shadow-2xs"
-                >
-                  <Mail size={14} className="text-sky-600" />
-                  <span>Let’s Connect</span>
-                </a>
-              </div>
-            </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <a href="#work" className="btn btn-solid">
+              <Rocket size={14} /> Explore Work
+            </a>
+            <a href="#contact" className="btn border border-sky-500/50 bg-white/85 font-semibold text-[#0c2340] shadow-2xs hover:bg-white">
+              <Mail size={14} className="text-[#0369a1]" /> Let’s Connect
+            </a>
           </div>
         </div>
       </Container>
     </section>
-  );
-}
-
-/** Individual Milestone Card Component with Prioritized Visual Treatment */
-function MilestoneCard({
-  milestone,
-  isActive,
-  onFocusChange,
-}: {
-  milestone: Milestone;
-  isActive: boolean;
-  onFocusChange: (active: boolean) => void;
-}) {
-  const cfg = MILESTONE_CONFIGS[milestone.id] ?? {
-    icon: Sparkles,
-    chapter: "Stage",
-    number: "00",
-    iconBg: "bg-sky-500/15 border-sky-400/35",
-    iconColor: "text-sky-700",
-    categoryTag: milestone.tag,
-    cardVariant: "standard" as const,
-    tintClass: "bg-gradient-to-br from-sky-50/70 via-white/35 to-blue-50/45 border-sky-300/60 shadow-[0_6px_20px_-4px_rgba(14,165,233,0.1)]",
-  };
-  const Icon = cfg.icon;
-
-  return (
-    <article
-      tabIndex={0}
-      onMouseEnter={() => onFocusChange(true)}
-      onMouseLeave={() => onFocusChange(false)}
-      onFocus={() => onFocusChange(true)}
-      onBlur={() => onFocusChange(false)}
-      aria-label={`${milestone.title} (${milestone.period})`}
-      className={`${cfg.tintClass} group relative flex h-full flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 backdrop-blur-xl ${
-        isActive ? "scale-[1.01] -translate-y-1 shadow-md ring-1 ring-sky-300/50" : ""
-      }`}
-    >
-      {/* Top subtle specular highlight */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-5 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/90 to-transparent"
-      />
-
-      <div>
-        {/* Card Header: Stage Number, Category, Badges */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <div className="flex items-center gap-2">
-            <div
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border backdrop-blur-sm ${cfg.iconBg} shadow-2xs`}
-            >
-              <Icon size={15} className={`${cfg.iconColor} shrink-0`} />
-            </div>
-            <span className="font-mono text-xs font-bold text-sky-800">{cfg.number}</span>
-            <span className="text-xs text-muted-foreground font-medium">{milestone.period}</span>
-          </div>
-
-          {/* Badges / Emphasis */}
-          <div className="flex items-center gap-1.5">
-            {cfg.badge && (
-              <span
-                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-semibold ${cfg.badge.style}`}
-              >
-                {cfg.number === "06" && (
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan-500" />
-                  </span>
-                )}
-                {cfg.badge.text}
-              </span>
-            )}
-            <span className="text-[0.6875rem] font-medium text-foreground/60 hidden sm:inline">
-              {cfg.categoryTag}
-            </span>
-          </div>
-        </div>
-
-        {/* Milestone Title */}
-        <h3 className="mt-2.5 text-sm sm:text-base font-bold tracking-tight text-foreground flex items-center gap-1.5">
-          <span>{milestone.title}</span>
-          {cfg.cardVariant === "amber" && (
-            <Award size={14} className="text-amber-600 shrink-0 inline" />
-          )}
-        </h3>
-
-        {/* Milestone Narrative Summary */}
-        <p className="mt-1 text-xs sm:text-[0.875rem] leading-relaxed text-foreground/85">
-          {milestone.summary}
-        </p>
-
-        {/* Personal Note Annotation */}
-        {cfg.personalNote && (
-          <p className="mt-2 text-[0.75rem] text-sky-900/80 font-medium italic border-l-2 border-sky-400/40 pl-2">
-            {cfg.personalNote}
-          </p>
-        )}
-      </div>
-
-      {/* Footer Area: Takeaway bullet chips, metrics tags & action links */}
-      <div className="mt-3.5 space-y-2.5 border-t border-white/20 pt-2.5">
-        {/* Highlighted metrics for high-impact cards */}
-        {cfg.metrics && cfg.metrics.length > 0 && (
-          <div className="flex flex-wrap gap-1">
-            {cfg.metrics.map((m, idx) => (
-              <span
-                key={idx}
-                className={`rounded-md px-1.5 py-0.5 text-[0.6875rem] font-semibold ${
-                  cfg.cardVariant === "amber"
-                    ? "bg-amber-500/10 text-amber-900 border border-amber-300/40"
-                    : "bg-emerald-500/10 text-emerald-900 border border-emerald-300/40"
-                }`}
-              >
-                {m}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Core Takeaways */}
-        {milestone.points.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {milestone.points.map((pt, i) => (
-              <span
-                key={i}
-                className="glass-journey-pill inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[0.7rem] font-medium text-foreground/80"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                <span>{pt}</span>
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Action Link (if present) */}
-        {milestone.link && (
-          <div className="pt-0.5">
-            <a
-              href={milestone.link.href}
-              className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/40 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-900 shadow-2xs transition-all duration-200 hover:border-sky-400/70 hover:bg-sky-500/20 hover:translate-x-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              <span>{milestone.link.label}</span>
-              <ArrowUpRight size={12} strokeWidth={2.5} />
-            </a>
-          </div>
-        )}
-      </div>
-    </article>
   );
 }

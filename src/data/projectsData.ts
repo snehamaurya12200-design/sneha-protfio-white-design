@@ -22,6 +22,7 @@ export interface ProjectDetail {
   presentationUrl?: string;
   hasCaseStudy: boolean;
   isPrioritized?: boolean;
+  highlights?: string[];
   contribution: string;
   tools: string[];
   problemAndIdea: {
@@ -548,6 +549,114 @@ export const PROJECTS_DATA: ProjectDetail[] = [
         'Designing a concise profile card that communicates a student’s technical skills and personality without cluttering the screen.',
       takeaway:
         'Working within a multidisciplinary team reinforces that good product design is as much about clear communication and developer empathy as it is about visual craft.',
+    },
+  },
+
+  // =====================================================================
+  // ✨ FEATURED WORK 01: PATHFINDER AI
+  // =====================================================================
+  {
+    id: 'pathfinder-ai',
+    isMainProject: true,
+    isPrioritized: true,
+    badge: 'FEATURED 01 · CONCEPT',
+    badgeColor: 'bg-[#F1EEFF] text-[#4C1D95] border-[#8876C8]/30',
+    title: 'PathFinder AI',
+    category: 'Agentic AI · Product Design · Career Technology',
+    projectType: 'AI-Powered Career Exploration Assistant',
+    role: 'To be added (Product Thinking & AI Integration)',
+    timeline: '2025–2026',
+    tags: [
+      'Agentic AI',
+      'Voice-first interaction',
+      'Career exploration',
+      'Product thinking',
+      'AI integration',
+    ],
+    highlights: [
+      'Agentic AI',
+      'Voice-first interaction',
+      'Career exploration',
+      'Product thinking',
+      'AI integration',
+    ],
+    description:
+      'An AI-powered career exploration assistant designed to help students discover career paths and make informed career decisions through an interactive experience.',
+    isLive: false,
+    isConcept: true,
+    hasCaseStudy: true,
+    contribution:
+      'Product thinking, interactive career exploration framing, voice-first interaction focus, and AI integration.',
+    tools: ['Agentic AI', 'Voice-first interaction', 'AI integration'],
+    problemAndIdea: {
+      hook: '',
+      problem:
+        'Students exploring career options need support discovering suitable career paths and making informed career decisions.',
+      idea:
+        'An AI-powered career exploration assistant designed to help students discover career paths and make informed career decisions through an interactive experience.',
+      targetUser: 'Students exploring career paths and career decisions.',
+    },
+    visualHighlights: [],
+    processAndImplementation: {
+      approach:
+        'Centered on agentic AI, voice-first interaction, career exploration, and product thinking.',
+      steps: [],
+      challenges: '',
+      takeaway: '',
+    },
+  },
+
+  // =====================================================================
+  // ✨ FEATURED WORK 02: AI COLLEGE QUERY CHATBOT
+  // =====================================================================
+  {
+    id: 'ai-college-query-chatbot',
+    isMainProject: true,
+    isPrioritized: true,
+    badge: 'FEATURED 02 · LIVE',
+    badgeColor: 'bg-[#EAF6FF] text-[#075985] border-[#559CC8]/30',
+    title: 'AI College Query Chatbot',
+    category: 'AI Product · Conversational AI · Web Development',
+    projectType: 'Conversational AI Web Application',
+    role: 'To be added (AI Product & Web Development)',
+    timeline: '2025–2026',
+    tags: [
+      'Conversational AI',
+      'Student-focused experience',
+      'AI integration',
+      'Chat interface',
+      'Web application development',
+    ],
+    highlights: [
+      'Conversational AI',
+      'Student-focused experience',
+      'AI integration',
+      'Chat interface',
+      'Web application development',
+    ],
+    description:
+      'An AI-powered college query assistant designed to help students access college-related information through a conversational interface.',
+    isLive: true,
+    liveDemoUrl: 'https://ai-chatbot-collage-query-project-nibysavme-team-zuno.vercel.app/',
+    hasCaseStudy: true,
+    contribution:
+      'Conversational AI integration, student-focused experience design, chat interface, and web application development.',
+    tools: ['Conversational AI', 'AI integration', 'Chat interface', 'Web application development'],
+    problemAndIdea: {
+      hook: '',
+      problem:
+        'Students need an approachable way to access college-related information without friction.',
+      idea:
+        'An AI-powered college query assistant designed to help students access college-related information through a conversational interface.',
+      targetUser: 'Students looking up college-related information.',
+    },
+    visualHighlights: [],
+    processAndImplementation: {
+      approach:
+        'Designed around conversational AI, a student-focused experience, and a clear web chat interface.',
+      steps: [],
+      challenges: '',
+      takeaway: '',
     },
   },
 ];

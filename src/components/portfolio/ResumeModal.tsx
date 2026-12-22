@@ -23,114 +23,116 @@ export function ResumeModal({ open, onOpenChange, defaultMode = 'pdf' }: ResumeM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-panel max-h-[94vh] max-w-5xl gap-0 overflow-y-auto rounded-3xl border border-white/80 bg-white/90 p-0 shadow-2xl backdrop-blur-2xl sm:max-w-5xl sm:rounded-3xl">
+      <DialogContent className="glass-panel max-h-[92dvh] w-[calc(100%-1rem)] max-w-5xl gap-0 overflow-y-auto rounded-2xl border border-white/80 bg-white/95 p-0 shadow-2xl backdrop-blur-2xl sm:w-[calc(100%-2rem)] sm:max-w-5xl sm:rounded-3xl">
         {/* Header toolbar */}
-        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-border/70 bg-white/90 px-6 py-4 backdrop-blur-xl md:px-8">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="eyebrow">Official Resume & CV</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> ATS-Verified PDF
+        <div className="sticky top-0 z-20 flex flex-col items-stretch gap-2.5 border-b border-border/70 bg-white/95 px-4 py-3 pr-14 backdrop-blur-xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4 sm:pr-16 md:px-8 md:pr-16">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="eyebrow">Official Resume &amp; CV</span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> ATS-Verified PDF
               </span>
             </div>
-            <p className="text-base font-semibold text-foreground">{name}</p>
+            <p className="truncate text-sm font-semibold text-foreground sm:text-base">{name}</p>
           </div>
 
           {/* View switcher and actions */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-xl bg-slate-100/80 p-1 border border-border/60">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="grid w-full grid-cols-2 rounded-xl border border-border/60 bg-slate-100/80 p-1 sm:flex sm:w-auto">
               <button
                 type="button"
                 onClick={() => setViewMode('pdf')}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`flex min-h-[38px] items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all min-[360px]:gap-1.5 min-[360px]:px-2.5 sm:min-h-0 sm:whitespace-nowrap sm:px-3 sm:text-xs ${
                   viewMode === 'pdf'
                     ? 'bg-white text-sky-950 shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <FileText size={13} className="text-sky-600" /> PDF Document
+                <FileText size={13} className="shrink-0 text-sky-600" /> PDF Document
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('structured')}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`flex min-h-[38px] items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-center text-[11px] font-semibold leading-tight transition-all min-[360px]:gap-1.5 min-[360px]:px-2.5 sm:min-h-0 sm:whitespace-nowrap sm:px-3 sm:text-xs ${
                   viewMode === 'structured'
                     ? 'bg-white text-sky-950 shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Sparkles size={13} className="text-indigo-600" /> Structured View
+                <Sparkles size={13} className="shrink-0 text-indigo-600" /> Structured View
               </button>
             </div>
 
-            <a
-              href={cvConfig.pdfPath}
-              download={cvConfig.fileName}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-solid btn-sm shadow-xs"
-              title="Download ATS PDF directly"
-            >
-              <Download size={14} /> Download PDF
-            </a>
+            <div className="grid grid-cols-2 gap-2 sm:flex">
+              <a
+                href={cvConfig.pdfPath}
+                download={cvConfig.fileName}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-solid btn-sm min-h-[38px] justify-center px-2.5 text-[11px] shadow-xs min-[360px]:text-xs sm:min-h-0 sm:whitespace-nowrap sm:px-3.5"
+                title="Download ATS PDF directly"
+              >
+                <Download size={14} className="shrink-0" /> Download PDF
+              </a>
 
-            <a
-              href={cvConfig.pdfPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-glass btn-sm border-sky-200/60 bg-white/70 hover:bg-sky-50 text-foreground"
-              title="Open full PDF in a dedicated tab"
-            >
-              <ExternalLink size={13} /> Open Tab
-            </a>
+              <a
+                href={cvConfig.pdfPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-glass btn-sm min-h-[38px] justify-center border-sky-200/60 bg-white/70 px-2.5 text-[11px] text-foreground hover:bg-sky-50 min-[360px]:text-xs sm:min-h-0 sm:whitespace-nowrap sm:px-3.5"
+                title="Open full PDF in a dedicated tab"
+              >
+                <ExternalLink size={13} className="shrink-0" /> Open Tab
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Modal content body */}
         {viewMode === 'pdf' ? (
-          <div className="p-4 md:p-6 space-y-3">
+          <div className="space-y-3 p-3 sm:p-4 md:p-6">
             {/* Direct action bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200/70 bg-gradient-to-r from-sky-50/70 via-indigo-50/40 to-white/80 p-3.5 shadow-xs">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-white shadow-xs">
+            <div className="flex flex-col items-stretch justify-between gap-2.5 rounded-2xl border border-sky-200/70 bg-gradient-to-r from-sky-50/70 via-indigo-50/40 to-white/80 p-3 shadow-xs min-[420px]:flex-row min-[420px]:items-center sm:gap-3 sm:p-3.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-xs">
                   <FileText size={18} />
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground">Sneha_Maurya_Resume.pdf</p>
-                  <p className="text-xs text-muted-foreground">Standard A4 format with live hyperlinks, project demos, and technical skills</p>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-foreground">Sneha_Maurya_Resume.pdf</p>
+                  <p className="text-xs leading-snug text-muted-foreground">Standard A4 format with live hyperlinks, project demos, and technical skills</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <a
                   href={cvConfig.pdfPath}
                   download={cvConfig.fileName}
-                  className="btn btn-solid btn-sm"
+                  className="btn btn-solid btn-sm min-h-[38px] w-full justify-center min-[420px]:w-auto sm:min-h-0"
                 >
-                  <Download size={14} /> Save File
+                  <Download size={14} className="shrink-0" /> Save File
                 </a>
               </div>
             </div>
 
             {/* Embedded Native PDF Viewer */}
-            <div className="relative w-full rounded-2xl border border-sky-200/80 bg-slate-900/5 shadow-inner overflow-hidden">
+            <div className="relative w-full overflow-hidden rounded-2xl border border-sky-200/80 bg-slate-900/5 shadow-inner">
               <object
                 data={`${cvConfig.pdfPath}#view=FitH`}
                 type="application/pdf"
-                className="w-full h-[72vh] md:h-[78vh] rounded-2xl bg-white"
+                className="h-[58dvh] w-full rounded-2xl bg-white sm:h-[70vh] md:h-[76vh]"
               >
                 {/* Fallback iframe */}
                 <iframe
                   src={`${cvConfig.pdfPath}#view=FitH`}
                   title="Sneha Maurya Resume PDF Viewer"
-                  className="w-full h-[72vh] md:h-[78vh] rounded-2xl bg-white"
+                  className="h-[58dvh] w-full rounded-2xl bg-white sm:h-[70vh] md:h-[76vh]"
                 >
-                  <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-                    <FileText size={48} className="text-sky-600 mb-3" />
+                  <div className="flex h-full flex-col items-center justify-center p-6 text-center sm:p-8">
+                    <FileText size={44} className="mb-3 text-sky-600 sm:h-12 sm:w-12" />
                     <p className="text-base font-bold text-foreground">PDF Document Ready</p>
-                    <p className="mt-1 text-sm text-muted-foreground max-w-md">
+                    <p className="mt-1 max-w-md text-sm text-muted-foreground">
                       Your browser does not support in-line PDF embedding. Click below to view or download.
                     </p>
-                    <div className="mt-4 flex gap-3">
+                    <div className="mt-4 flex flex-wrap justify-center gap-2.5 sm:gap-3">
                       <a href={cvConfig.pdfPath} download={cvConfig.fileName} className="btn btn-solid btn-sm">
                         <Download size={14} /> Download PDF
                       </a>
@@ -144,12 +146,12 @@ export function ResumeModal({ open, onOpenChange, defaultMode = 'pdf' }: ResumeM
             </div>
           </div>
         ) : (
-          <div className="p-6 md:p-10">
+          <div className="p-4 sm:p-6 md:p-10">
             <DialogHeader className="space-y-1 text-left">
-              <DialogTitle className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              <DialogTitle className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
                 {name}
               </DialogTitle>
-              <DialogDescription className="text-lg font-medium text-foreground/85">
+              <DialogDescription className="text-base font-medium text-foreground/85 sm:text-lg">
                 {headline}
               </DialogDescription>
               <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
@@ -192,9 +194,9 @@ export function ResumeModal({ open, onOpenChange, defaultMode = 'pdf' }: ResumeM
 
             {/* Key Projects */}
             <div className="mt-6 border-t border-border/70 pt-5">
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">Featured Projects (Main & Sub Projects)</h4>
-                <span className="text-xs text-sky-700 font-medium">Udyog Mitra & AccessGap Highlighted</span>
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">Featured Projects (Main &amp; Sub Projects)</h4>
+                <span className="text-xs font-medium text-sky-700">Udyog Mitra &amp; AccessGap Highlighted</span>
               </div>
               <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
                 {projects.map((p) => {
@@ -202,7 +204,7 @@ export function ResumeModal({ open, onOpenChange, defaultMode = 'pdf' }: ResumeM
                   return (
                     <div
                       key={p.id}
-                      className={`rounded-2xl border p-4 shadow-xs transition-all ${
+                      className={`min-w-0 rounded-2xl border p-4 shadow-xs transition-all ${
                         isMain
                           ? 'border-sky-300 bg-gradient-to-br from-sky-50/80 via-white to-indigo-50/50 ring-1 ring-sky-300/50'
                           : 'border-sky-200/60 bg-gradient-to-br from-white/70 to-slate-50/40'
@@ -285,8 +287,8 @@ export function ResumeModal({ open, onOpenChange, defaultMode = 'pdf' }: ResumeM
               <h4 className="text-xs font-semibold uppercase tracking-wider text-ice-deep">Honors & Awards</h4>
               <div className="mt-4 space-y-3">
                 {achievements.map((a) => (
-                  <div key={a.title} className="flex items-start justify-between gap-4">
-                    <div>
+                  <div key={a.title} className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                    <div className="min-w-0">
                       <p className="text-sm font-semibold text-foreground">{a.title}</p>
                       <p className="meta text-xs">{a.organization} · {a.year}</p>
                     </div>

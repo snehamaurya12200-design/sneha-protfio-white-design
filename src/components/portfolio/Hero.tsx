@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, Download, FileText, MapPin, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Award, Download, FileText, GraduationCap, Sparkles } from "lucide-react";
 import glassForm from "@/assets/glass-form.png";
 import { RESUME_DATA } from "@/data/resumeData";
 import { PROJECTS_DATA } from "@/data/projectsData";
@@ -10,53 +10,68 @@ import { RotatingCareerRoles } from "./RotatingCareerRoles";
 
 export function Hero() {
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [resumeMode, setResumeMode] = useState<'pdf' | 'structured'>('pdf');
-  const live = PROJECTS_DATA.filter((p) => p.isLive).length;
-  const facts = [
-    { v: String(PROJECTS_DATA.length), l: "Projects" },
-    { v: String(live), l: "Live builds" },
-    { v: String(CERTIFICATES_DATA.length), l: "Certificates" },
-  ];
+  const [resumeMode, setResumeMode] = useState<"pdf" | "structured">("pdf");
+
+  const featured = PROJECTS_DATA.find((p) => p.id === "udyog-mitra") ?? PROJECTS_DATA[0];
+  const secondary = PROJECTS_DATA.find((p) => p.id === "accessgap") ?? PROJECTS_DATA[1];
+  const topAward =
+    CERTIFICATES_DATA.find((c) => c.id === "nexaforge-1st-runner-up") ?? CERTIFICATES_DATA[0];
+  const liveCount = PROJECTS_DATA.filter((p) => p.isLive).length;
 
   return (
-    <section id="top" className="relative pb-8 pt-20 md:pb-12 md:pt-28">
-      <Container className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr]">
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-300/50 bg-gradient-to-r from-sky-100/60 via-white/40 to-indigo-100/50 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-sky-950 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.9),0_2px_8px_-2px_rgba(45,65,95,0.06)] backdrop-blur-md">
-            <span className="relative flex h-2 w-2 items-center justify-center">
-              <span className="absolute h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
-              <span className="relative h-2 w-2 rounded-full bg-sky-600" aria-hidden />
-            </span>
-            <span>Open to product design & UI/UX internships</span>
+    <section
+      id="top"
+      className="relative overflow-x-clip pb-10 pt-[6.75rem] sm:pb-12 sm:pt-[7.5rem] lg:pb-16 lg:pt-[7.75rem]"
+    >
+      <Container className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[0.98fr_1.12fr] lg:gap-10">
+        {/* ================= LEFT COLUMN: Expressive Futuristic Editorial ================= */}
+        <div className="relative z-10 min-w-0">
+          <div className="surface-cyan inline-flex max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-[#082f49] sm:text-xs">
+            <Sparkles size={13} className="shrink-0 text-sky-700" aria-hidden />
+            <span className="truncate">Open to product design &amp; UI/UX internships</span>
           </div>
 
-          <h1 className="mt-5 text-4xl font-bold tracking-[-0.04em] text-foreground sm:text-5xl md:text-6xl">
-            Sneha Maurya
+          <h1 className="mt-4 text-[2.75rem] font-bold leading-[0.98] tracking-[-0.04em] text-[#0c2340] sm:mt-5 sm:text-6xl lg:text-[4.5rem]">
+            Sneha{" "}
+            <span className="font-editorial bg-gradient-to-r from-sky-700 via-indigo-700 to-cyan-700 bg-clip-text font-normal text-transparent">
+              Maurya
+            </span>
           </h1>
-          <p className="mt-3 text-lg font-medium text-foreground/85 md:text-xl">
-            AI Product Designer — UI/UX, product thinking and frontend.
+
+          <p className="mt-3 text-[0.96rem] font-semibold leading-snug text-[#163254] sm:mt-4 sm:text-[1.12rem]">
+            AI Product Designer{" "}
+            <span className="mx-1 text-sky-600" aria-hidden="true">|</span>{" "}
+            UI/UX{" "}
+            <span className="mx-1 text-sky-600" aria-hidden="true">|</span>{" "}
+            AI-assisted Development
           </p>
 
-          {/* Rotating Career Identity Display */}
+          {/* Animated Rotating Availability Badge */}
           <RotatingCareerRoles />
 
-          <p className="mt-3.5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I frame the real user problem first, then design and build interfaces that make it disappear.
+          <p className="mt-4 max-w-[31rem] text-[0.93rem] leading-relaxed text-[#2c4565] sm:mt-5 sm:text-[1.05rem]">
+            I turn ideas into thoughtfully designed digital experiences using design thinking and AI-assisted development.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href="#work" className="btn btn-solid group">
-              View projects <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
+          {/* Expressive Liquid Glass CTAs */}
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <a
+              href="#work"
+              className="btn group col-span-2 w-full bg-gradient-to-r from-[#0c2340] via-[#075985] to-[#312e81] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_14px_28px_-10px_rgba(12,35,64,0.48)] transition-all hover:brightness-110 sm:col-span-1 sm:w-auto sm:px-6"
+            >
+              <span>View Projects</span>
+              <ArrowDown size={15} className="transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
             <button
               type="button"
               onClick={() => {
-                setResumeMode('structured');
+                setResumeMode("structured");
                 setResumeOpen(true);
               }}
-              className="btn btn-glass group border-sky-200/50 bg-white/30 hover:bg-sky-50/50"
+              className="btn surface-ice group w-full px-3 font-semibold text-[#0c2340] hover:brightness-[1.03] sm:w-auto sm:px-5"
             >
-              <FileText size={16} className="text-sky-600 transition-transform group-hover:scale-105" /> View CV
+              <FileText size={15} className="shrink-0 text-sky-700" />
+              <span>View CV</span>
             </button>
             <a
               href={RESUME_DATA.cvConfig.pdfPath}
@@ -64,88 +79,184 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                setResumeMode('pdf');
+                setResumeMode("pdf");
                 setResumeOpen(true);
               }}
-              className="btn btn-glass group border-sky-200/50 bg-white/30 hover:bg-sky-50/50"
+              className="btn surface-lavender group w-full px-3 font-semibold text-[#2e1065] hover:brightness-[1.03] sm:w-auto sm:px-5"
               aria-label="Download ATS Resume PDF and View"
             >
-              <Download size={15} className="text-sky-600" /> Download Resume
+              <Download size={15} className="shrink-0 text-indigo-700" />
+              <span className="sm:hidden">Resume</span>
+              <span className="hidden sm:inline">Download Resume</span>
             </a>
           </div>
 
-          {/* Design System Metadata Chips */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 pt-2 border-t border-sky-200/30 text-[11px] font-mono text-muted-foreground">
-            <span className="flex items-center gap-1 rounded-md bg-white/50 px-2 py-0.5 border border-sky-200/50 text-sky-950 font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Figma Tokens Sync
-            </span>
-            <span className="rounded-md bg-white/50 px-2 py-0.5 border border-sky-200/50 text-indigo-950 font-medium">
-              WCAG AAA Contrast
-            </span>
-            <span className="rounded-md bg-white/50 px-2 py-0.5 border border-sky-200/50 text-purple-950 font-medium">
-              Liquid Glass Optics
-            </span>
-            <span className="rounded-md bg-white/50 px-2 py-0.5 border border-sky-200/50 text-cyan-950 font-medium">
-              Interactive Prototypes
-            </span>
+          {/* Distinctive tinted craft badges */}
+          <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] font-semibold sm:mt-7">
+            <span className="surface-lavender rounded-full px-3 py-1 text-[#3b0764]">Figma</span>
+            <span className="surface-cyan rounded-full px-3 py-1 text-[#082f49]">Google AI Studio</span>
+            <span className="surface-blush rounded-full px-3 py-1 text-[#831843]">Lovable</span>
+            <span className="surface-ice rounded-full px-3 py-1 text-[#0c2340]">React &amp; Vercel</span>
           </div>
         </div>
 
-        <div className="relative">
-          {/* Interactive Designer Presence Tag */}
-          <div className="absolute -top-4 right-4 z-20 hidden sm:flex items-center gap-2 rounded-full border border-indigo-300/80 bg-white/80 px-3 py-1 shadow-md backdrop-blur-md">
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" className="text-indigo-600">
-              <path d="M1 1L6 14L8.5 8.5L14 6L1 1Z" fill="currentColor" stroke="#3730A3" strokeWidth="1.2" strokeLinejoin="round" />
-            </svg>
-            <span className="text-xs font-semibold text-indigo-950">Sneha · Live Canvas</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
-          </div>
-          {/* Luminous 3D Glass Form Asset */}
+        {/* ================= RIGHT COLUMN: Artistic Layered 3D Composition ================= */}
+        <div className="relative min-w-0 py-4 sm:py-6 lg:py-8">
+          {/* Chromatic Prismatic Aura behind the 3D Stage */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-[radial-gradient(60%_55%_at_65%_30%,rgba(56,189,248,0.34)_0%,rgba(129,140,248,0.22)_45%,rgba(45,212,191,0.16)_75%,transparent_100%)] blur-2xl"
+          />
+
+          {/* 3D Glass Sculpture Ornament — dimensional refraction behind top-right */}
           <img
             src={glassForm}
             alt=""
             aria-hidden
             width={1024}
             height={1024}
-            className="pointer-events-none absolute -right-10 -top-16 w-[115%] max-w-none mix-blend-multiply opacity-90 [mask-image:radial-gradient(circle,black_52%,transparent_70%)]"
+            className="pointer-events-none absolute -right-6 -top-12 w-[55%] max-w-[230px] select-none opacity-65 mix-blend-multiply [mask-image:radial-gradient(circle,black_50%,transparent_76%)] sm:-right-10 sm:-top-16 sm:w-[70%] sm:max-w-[360px] sm:opacity-85 lg:-right-14 lg:-top-14 lg:w-[82%] lg:max-w-[420px]"
           />
 
-          {/* Liquid Glass Stats & Info Panel - Light Colored Sky Tint */}
-          <div className="glass-tint-sky glass-edge relative mt-8 sm:mt-12 rounded-3xl p-6 shadow-xl backdrop-blur-2xl">
-            {/* Fine luminous reflection along the upper edge */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/90 to-transparent"
-            />
+          {/* Floating Refractive Glass Sphere Accent (Bottom-Left) */}
+          <div
+            aria-hidden
+            className="animate-showcase-b pointer-events-none absolute -bottom-2 -left-4 hidden h-20 w-20 rounded-full border border-white/80 bg-gradient-to-br from-white/75 via-cyan-100/40 to-indigo-200/35 shadow-[0_18px_36px_-10px_rgba(14,165,233,0.3),inset_0_2px_4px_rgba(255,255,255,1)] backdrop-blur-md sm:block lg:h-24 lg:w-24"
+          >
+            <div className="ml-4 mt-3.5 h-3 w-5 -rotate-30 rounded-full bg-white/95 blur-[0.4px]" />
+          </div>
 
-            <div className="flex items-center justify-between pb-3.5 border-b border-sky-200/40">
-              <span className="eyebrow flex items-center gap-1.5 text-sky-800 font-bold">
-                <Sparkles size={13} className="text-sky-600" /> Highlights
-              </span>
-              <span className="text-[0.75rem] font-semibold text-sky-900 bg-sky-200/50 px-2.5 py-0.5 rounded-full border border-sky-300/60 backdrop-blur-sm shadow-xs">
-                2026 Ready
-              </span>
-            </div>
-
-            <dl className="grid grid-cols-3 gap-2 py-3.5">
-              {facts.map((f) => (
-                <div
-                  key={f.l}
-                  className="rounded-2xl border border-sky-200/40 bg-gradient-to-br from-white/60 to-sky-100/40 p-2.5 text-center shadow-xs"
-                >
-                  <dd className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl bg-gradient-to-b from-sky-950 to-foreground/80 bg-clip-text">
-                    {f.v}
-                  </dd>
-                  <dt className="meta mt-0.5 text-xs font-semibold text-sky-900/80">{f.l}</dt>
+          {/* 1. Primary Featured Project Showcase */}
+          <div className="relative z-10 mx-auto max-w-[540px] lg:ml-6 lg:mr-2 lg:max-w-none">
+            <a
+              href="#work"
+              className="group surface-cobalt glass-edge block overflow-hidden rounded-[1.5rem] p-2 transition-all duration-500 ease-out sm:rounded-[1.75rem] sm:p-2.5 lg:rotate-[0.8deg] lg:hover:rotate-0 lg:hover:-translate-y-1"
+              aria-label={`Explore featured project: ${featured.title}`}
+            >
+              {/* Frosted Window Bar */}
+              <div className="mb-1.5 flex items-center justify-between gap-2 px-2 py-1 text-[10.5px]">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 </div>
-              ))}
-            </dl>
+                <span className="truncate rounded-full border border-sky-300/60 bg-sky-100/80 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#0c4a6e]">
+                  udyog-mitra-qotd.vercel.app
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 font-bold text-emerald-900">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden />
+                  Live
+                </span>
+              </div>
 
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200/40 bg-white/40 px-3.5 py-2 text-xs sm:text-sm shadow-xs">
-              <span className="font-semibold text-foreground/90">MCA · SIEM, 2024 — 2027</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-sky-800">
-                <MapPin size={13} className="text-sky-600" aria-hidden /> Nashik, India
-              </span>
+              <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[1.1rem] border border-sky-200/80 bg-[radial-gradient(circle_at_50%_30%,#FFFFFF_0%,#FFF4EC_58%,#FBE5D8_100%)] p-2.5 pb-4 sm:rounded-[1.25rem] sm:p-4 sm:pb-6">
+                <div className="h-full overflow-hidden rounded-[1rem] border border-orange-950/12 bg-white shadow-[0_18px_36px_-14px_rgba(124,45,18,0.28)]">
+                  <img
+                    src="/assets/aistudio/image_5c73169d.png"
+                    alt={`Screenshot of ${featured.title}`}
+                    className="h-full w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-22 bg-gradient-to-t from-[#081b33]/80 via-[#081b33]/35 to-transparent"
+                />
+                <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2 text-white">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cyan-200">
+                      Flagship AI Product
+                    </p>
+                    <p className="truncate text-sm font-bold tracking-tight sm:text-base">
+                      {featured.title}
+                    </p>
+                  </div>
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/55 bg-sky-500/35 backdrop-blur-md transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            {/* 2. Peeking Secondary Project Card (AccessGap) */}
+            <a
+              href="#work"
+              className="group surface-teal glass-edge mt-3 hidden overflow-hidden rounded-2xl p-1.5 transition-all duration-300 hover:-translate-y-1 sm:block lg:absolute lg:-bottom-10 lg:-left-6 lg:z-20 lg:mt-0 lg:w-[218px] lg:-rotate-3 lg:hover:rotate-0"
+              aria-label={`Preview second flagship project: ${secondary.title}`}
+            >
+              <div className="overflow-hidden rounded-xl border border-teal-200/80 bg-white">
+                <img
+                  src="/assets/aistudio/image_4651e7c8.png"
+                  alt={`Preview of ${secondary.title}`}
+                  className="aspect-[1880/907] w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 px-2 py-1.5">
+                <div className="min-w-0">
+                  <p className="truncate text-[11px] font-bold text-[#0c2340]">
+                    {secondary.title}
+                  </p>
+                  <p className="truncate text-[9.5px] font-semibold text-teal-800">
+                    Accessibility · Live
+                  </p>
+                </div>
+                <ArrowUpRight size={13} className="shrink-0 text-teal-800" />
+              </div>
+            </a>
+
+            {/* 3. Supporting Floating Glass Elements */}
+            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3 lg:mt-5 lg:flex lg:items-start lg:justify-end lg:gap-3">
+              {/* Floating Stats Card */}
+              <div className="surface-cyan animate-showcase-b rounded-2xl p-3 sm:p-3.5 lg:absolute lg:-left-5 lg:top-10 lg:z-20 lg:w-[158px]">
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#075985]">
+                  Portfolio Pulse
+                </p>
+                <div className="mt-1.5 flex items-baseline gap-3.5">
+                  <div>
+                    <p className="text-2xl font-bold leading-none tabular-nums text-[#0c2340]">
+                      {PROJECTS_DATA.length}
+                    </p>
+                    <p className="mt-0.5 text-[10px] font-semibold text-[#1e3a5f]">Projects</p>
+                  </div>
+                  <div className="h-6 w-px bg-sky-500/40" aria-hidden />
+                  <div>
+                    <p className="text-2xl font-bold leading-none tabular-nums text-[#0f766e]">
+                      {liveCount}
+                    </p>
+                    <p className="mt-0.5 text-[10px] font-semibold text-[#115e59]">Live</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Achievement Card */}
+              <a
+                href="#achievements"
+                className="surface-amber animate-showcase-a group block rounded-2xl p-3 transition-transform hover:-translate-y-1 sm:p-3.5 lg:z-20 lg:-mt-8 lg:w-[242px] lg:rotate-[1.5deg] lg:hover:rotate-0"
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-400/60 bg-amber-200/80 text-amber-900 shadow-2xs">
+                    <Award size={15} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-amber-900">
+                      1st Runner-Up · {topAward.year}
+                    </p>
+                    <p className="mt-0.5 line-clamp-1 text-xs font-bold text-[#0c2340] group-hover:text-sky-900">
+                      {topAward.issuer}
+                    </p>
+                    <p className="truncate text-[10px] font-medium text-[#451a03]/80">
+                      National AI Prompt Challenge
+                    </p>
+                  </div>
+                </div>
+              </a>
+
+              {/* Education Pill on mobile/tablet */}
+              <div className="surface-lavender col-span-2 flex items-center gap-2 rounded-full px-3.5 py-2 lg:hidden">
+                <GraduationCap size={14} className="shrink-0 text-indigo-800" />
+                <span className="truncate text-xs font-semibold text-[#1e1b4b]">
+                  MCA · SIEM (2024–27) · Nashik
+                </span>
+              </div>
             </div>
           </div>
         </div>

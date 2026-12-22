@@ -125,14 +125,14 @@ export const DialogContent = React.forwardRef<
         role="dialog"
         aria-modal="true"
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-xl duration-200 animate-in fade-in-0 zoom-in-95 sm:rounded-2xl",
+          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-1rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border bg-background p-4 shadow-xl duration-200 animate-in fade-in-0 zoom-in-95 sm:w-[calc(100%-2rem)] sm:rounded-2xl sm:p-6",
           className
         )}
         onClick={(e) => e.stopPropagation()}
         {...props}
       >
         {children}
-        <DialogClose className="btn-glass absolute right-4 top-4 z-30 inline-flex h-9 w-9 items-center justify-center rounded-full cursor-pointer transition-all hover:scale-105 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 shadow-xs">
+        <DialogClose className="btn-glass absolute right-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full cursor-pointer transition-all hover:scale-105 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 shadow-xs sm:right-4 sm:top-4 sm:h-9 sm:w-9">
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
         </DialogClose>

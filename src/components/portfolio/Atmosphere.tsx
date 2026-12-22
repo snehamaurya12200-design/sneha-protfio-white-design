@@ -13,23 +13,24 @@ export function Atmosphere() {
       {/* 1. PRIMARY AMBIENT FLUID LIGHT POOLS (Soft Chromatic Base) */}
       {/* ======================================================== */}
       {/* Primary Cyan-Sky Liquid Fluid Light Pool */}
-      <div className="absolute -left-28 -top-28 h-[46rem] w-[46rem] rounded-full bg-gradient-to-br from-sky-300/40 via-cyan-200/30 to-transparent blur-3xl animate-[liquid-drift_22s_ease-in-out_infinite_alternate]" />
+      <div className="absolute -left-20 -top-20 h-[24rem] w-[24rem] rounded-full bg-gradient-to-br from-sky-300/40 via-cyan-200/30 to-transparent blur-2xl sm:-left-28 sm:-top-28 sm:h-[46rem] sm:w-[46rem] sm:blur-3xl sm:animate-[liquid-drift_22s_ease-in-out_infinite_alternate]" />
 
       {/* Floating Lavender-Violet Specular Caustic */}
-      <div className="absolute -right-24 top-[15%] h-[42rem] w-[42rem] rounded-full bg-gradient-to-bl from-indigo-200/35 via-purple-100/25 to-transparent blur-3xl animate-[liquid-drift_26s_ease-in-out_infinite_alternate-reverse]" />
+      <div className="absolute -right-16 top-[15%] h-[22rem] w-[22rem] rounded-full bg-gradient-to-bl from-indigo-200/35 via-purple-100/25 to-transparent blur-2xl sm:-right-24 sm:h-[42rem] sm:w-[42rem] sm:blur-3xl sm:animate-[liquid-drift_26s_ease-in-out_infinite_alternate-reverse]" />
 
       {/* Midpage Fluid Shimmer - Luminous Ice & Pearl Light */}
-      <div className="absolute left-[12%] top-[48%] h-[50rem] w-[50rem] rounded-full bg-gradient-to-tr from-cyan-200/35 via-blue-100/25 to-transparent blur-3xl animate-[liquid-drift_28s_ease-in-out_infinite_alternate]" />
+      <div className="absolute left-[4%] top-[48%] h-[26rem] w-[26rem] rounded-full bg-gradient-to-tr from-cyan-200/35 via-blue-100/25 to-transparent blur-2xl sm:left-[12%] sm:h-[50rem] sm:w-[50rem] sm:blur-3xl sm:animate-[liquid-drift_28s_ease-in-out_infinite_alternate]" />
 
       {/* Warm Golden Pearl Prismatic Accent */}
-      <div className="absolute left-[45%] top-[25%] h-[26rem] w-[26rem] rounded-full bg-gradient-to-r from-amber-100/25 via-rose-100/15 to-transparent blur-3xl" />
+      <div className="absolute left-[35%] top-[25%] h-[16rem] w-[16rem] rounded-full bg-gradient-to-r from-amber-100/25 via-rose-100/15 to-transparent blur-2xl sm:left-[45%] sm:h-[26rem] sm:w-[26rem] sm:blur-3xl" />
 
       {/* Emerald-Teal Deep Water Caustic Pool */}
-      <div className="absolute -right-20 bottom-[8%] h-[44rem] w-[44rem] rounded-full bg-gradient-to-tl from-teal-200/30 via-sky-100/25 to-transparent blur-3xl animate-[liquid-drift_24s_ease-in-out_infinite_alternate-reverse]" />
+      <div className="absolute -right-16 bottom-[8%] h-[22rem] w-[22rem] rounded-full bg-gradient-to-tl from-teal-200/30 via-sky-100/25 to-transparent blur-2xl sm:-right-20 sm:h-[44rem] sm:w-[44rem] sm:blur-3xl sm:animate-[liquid-drift_24s_ease-in-out_infinite_alternate-reverse]" />
 
-      {/* Fine liquid caustic surface refraction grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-100/20 via-transparent to-transparent opacity-80" />
-      <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_0.8px,transparent_0.8px)] [background-size:32px_32px] opacity-15" />
+      {/* Fine perspective surface grid + soft cyan caustic wash */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-100/35 via-sky-50/15 to-transparent opacity-90" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(56,189,248,0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.07)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_85%_70%_at_50%_18%,black_40%,transparent_95%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(#38bdf8_0.9px,transparent_0.9px)] [background-size:36px_36px] opacity-20" />
 
       {/* ======================================================== */}
       {/* 2. TRANSLUCENT LIQUID CAUSTIC WAVE RIBBONS (Flow Lines)   */}
@@ -232,23 +233,23 @@ export function Atmosphere() {
 
       {/* Sparkle 1: Top Left near Hero */}
       <div
-        className="absolute left-[7%] top-[14%] animate-[twinkle_4.2s_ease-in-out_infinite]"
+        className="absolute left-[3%] top-[12%] opacity-60 sm:left-[7%] sm:top-[14%] sm:opacity-100 animate-[twinkle_4.2s_ease-in-out_infinite]"
         style={{ animationDelay: "0s" }}
       >
-        <SparkleStar size={24} color="#38bdf8" />
+        <SparkleStar size={20} color="#38bdf8" />
       </div>
 
       {/* Sparkle 2: Upper Right near Orb */}
       <div
-        className="absolute right-[22%] top-[10%] animate-[twinkle_5.1s_ease-in-out_infinite]"
+        className="absolute right-[6%] top-[9%] opacity-60 sm:right-[22%] sm:top-[10%] sm:opacity-100 animate-[twinkle_5.1s_ease-in-out_infinite]"
         style={{ animationDelay: "1.4s" }}
       >
-        <SparkleStar size={20} color="#818cf8" />
+        <SparkleStar size={18} color="#818cf8" />
       </div>
 
       {/* Sparkle 3: Mid Left near Projects */}
       <div
-        className="absolute left-[18%] top-[38%] animate-[twinkle_4.8s_ease-in-out_infinite]"
+        className="hidden sm:block absolute left-[18%] top-[38%] animate-[twinkle_4.8s_ease-in-out_infinite]"
         style={{ animationDelay: "2.6s" }}
       >
         <SparkleStar size={18} color="#0284c7" />
@@ -256,7 +257,7 @@ export function Atmosphere() {
 
       {/* Sparkle 4: Mid Right near Skills & Tools */}
       <div
-        className="absolute right-[14%] top-[46%] animate-[twinkle_5.5s_ease-in-out_infinite]"
+        className="hidden sm:block absolute right-[14%] top-[46%] animate-[twinkle_5.5s_ease-in-out_infinite]"
         style={{ animationDelay: "0.8s" }}
       >
         <SparkleStar size={26} color="#38bdf8" />
@@ -264,7 +265,7 @@ export function Atmosphere() {
 
       {/* Sparkle 5: Lower Left near Journey */}
       <div
-        className="absolute left-[12%] top-[72%] animate-[twinkle_4.4s_ease-in-out_infinite]"
+        className="hidden sm:block absolute left-[12%] top-[72%] animate-[twinkle_4.4s_ease-in-out_infinite]"
         style={{ animationDelay: "2.1s" }}
       >
         <SparkleStar size={22} color="#818cf8" />
@@ -272,10 +273,10 @@ export function Atmosphere() {
 
       {/* Sparkle 6: Bottom Right near Contact */}
       <div
-        className="absolute right-[8%] top-[88%] animate-[twinkle_5s_ease-in-out_infinite]"
+        className="absolute right-[4%] top-[90%] opacity-60 sm:right-[8%] sm:top-[88%] sm:opacity-100 animate-[twinkle_5s_ease-in-out_infinite]"
         style={{ animationDelay: "3.2s" }}
       >
-        <SparkleStar size={20} color="#2dd4bf" />
+        <SparkleStar size={18} color="#2dd4bf" />
       </div>
     </div>
   );
