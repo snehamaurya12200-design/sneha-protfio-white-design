@@ -30,6 +30,16 @@ export const PROJECT_SCREENSHOTS: Record<string, ProjectScreenshotAsset> = {
     desktopAspectClass: "aspect-[1902/912]",
     expectedAssetHint: "public/assets/aistudio/image_d2b00c21.png",
   },
+  "evalora-ai": {
+    desktop: "/assets/aistudio/image_682f8f76.png",
+    desktopAspectClass: "aspect-[1881/911]",
+    expectedAssetHint: "public/assets/aistudio/image_682f8f76.png",
+  },
+  "memoir-ai": {
+    desktop: "/assets/aistudio/image_6e7242c9.png",
+    desktopAspectClass: "aspect-[1881/897]",
+    expectedAssetHint: "public/assets/aistudio/image_6e7242c9.png",
+  },
   accessgap: {
     desktop: "/assets/aistudio/image_4651e7c8.png",
     desktopAspectClass: "aspect-[1880/907]",

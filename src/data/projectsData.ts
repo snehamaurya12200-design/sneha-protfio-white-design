@@ -659,4 +659,127 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       takeaway: '',
     },
   },
+
+  // =====================================================================
+  // ✨ FEATURED WORK 03: EVALORA AI
+  // =====================================================================
+  {
+    id: 'evalora-ai',
+    isMainProject: true,
+    isPrioritized: true,
+    badge: 'FEATURED 03 · LIVE',
+    badgeColor: 'bg-[#E8F8F7] text-[#0F6D73] border-[#3FA1A8]/30',
+    title: 'Evalora AI',
+    category: 'AI Product · SaaS · AI Evaluation · UI/UX Design',
+    projectType: 'AI Response Evaluation & Quality Intelligence Platform',
+    role: 'Product Concept · UI/UX Design · Frontend Development · AI Integration · Product Thinking',
+    timeline: '2025–2026',
+    tags: [
+      'AI evaluation',
+      'Multi-dimensional scoring',
+      'Response comparison',
+      'Custom rubrics',
+      'Performance analytics',
+    ],
+    highlights: [
+      'AI-powered response evaluation',
+      'Multi-dimensional scoring (accuracy, relevance, clarity, completeness)',
+      'Side-by-side AI response comparison',
+      'Custom evaluation rubrics & scoring criteria',
+      'Detailed feedback with improvement suggestions',
+      'Evaluation history & performance analytics',
+      'Human review & feedback capabilities',
+    ],
+    description:
+      'An AI-powered evaluation platform designed to assess the quality of AI-generated responses across multiple quality dimensions—helping users understand, measure and improve outputs instead of simply generating them.',
+    statusNote:
+      'Live & Deployed on Vercel at evalora-ai-12.vercel.app',
+    isLive: true,
+    isConcept: false,
+    liveDemoUrl: 'https://evalora-ai-12.vercel.app/',
+    hasCaseStudy: true,
+    contribution:
+      'Product Concept · UI/UX Design · Frontend Development · AI Integration · Product Thinking',
+    tools: ['Google AI Studio', 'Gemini API', 'GitHub', 'Vercel'],
+    problemAndIdea: {
+      hook: '',
+      problem:
+        'AI-generated responses can sound convincing while still containing inaccurate, irrelevant or incomplete information. Evalora aims to make AI output quality easier to evaluate through structured scoring, transparent feedback and comparison tools.',
+      idea:
+        'To build a practical AI evaluation workspace that helps users make more informed decisions about AI-generated content and model performance.',
+      targetUser:
+        'Teams, builders, and users who review, compare, and improve AI-generated responses.',
+    },
+    visualHighlights: [],
+    processAndImplementation: {
+      approach:
+        'Structured around multi-dimensional quality scoring (accuracy, relevance, clarity, and completeness), side-by-side comparisons, custom rubrics, and human review workflows.',
+      steps: [],
+      challenges: '',
+      takeaway:
+        'To build a practical AI evaluation workspace that helps users make more informed decisions about AI-generated content and model performance.',
+    },
+  },
+
+  // =====================================================================
+  // ✨ FEATURED WORK 04: MEMOIR AI
+  // =====================================================================
+  {
+    id: 'memoir-ai',
+    isMainProject: true,
+    isPrioritized: true,
+    badge: 'FEATURED 04 · CONCEPT',
+    badgeColor: 'bg-[#F9EEF8] text-[#823B7D] border-[#C17EBC]/30',
+    title: 'Memoir AI',
+    category: 'AI Product · SaaS · Knowledge Management · UI/UX Design',
+    projectType: 'Your Personal AI Memory & Knowledge Assistant',
+    role: 'Product Concept · UI/UX Design · Frontend Development · AI Integration · Product Thinking',
+    timeline: '2025–2026',
+    tags: [
+      'Knowledge management',
+      'Personal AI memory',
+      'Document extraction',
+      'Context-aware retrieval',
+      'Privacy controls',
+    ],
+    highlights: [
+      'AI-powered conversational assistant',
+      'Personal memory creation & management',
+      'Document & knowledge storage',
+      'Document upload & information extraction',
+      'Context-aware information retrieval',
+      'Search across saved memories & knowledge',
+      'Organized memory library',
+      'Privacy & memory management controls',
+    ],
+    description:
+      'An AI-powered personal memory and knowledge management assistant designed to help users capture, organize, retrieve and interact with scattered notes, thoughts and documents through natural-language conversations.',
+    statusNote:
+      'Centralizes scattered notes, thoughts and documents into an interactive, searchable memory library.',
+    isLive: false,
+    isConcept: true,
+    hasCaseStudy: true,
+    contribution:
+      'Product Concept · UI/UX Design · Frontend Development · AI Integration · Product Thinking',
+    tools: ['Google AI Studio', 'Gemini API', 'GitHub', 'Vercel'],
+    problemAndIdea: {
+      hook: '',
+      problem:
+        'People often struggle to remember where they saved important information across notes, documents and conversations. Memoir aims to make personal knowledge easier to organize, access and use through an AI-powered memory system.',
+      idea:
+        'To create an intelligent personal knowledge assistant that transforms scattered information into an organized, searchable and interactive memory system.',
+      targetUser:
+        'Students, creators, and knowledge workers managing notes, thoughts, and documents across tools.',
+    },
+    visualHighlights: [],
+    processAndImplementation: {
+      approach:
+        'Focused on unifying memory creation, document upload and extraction, context-aware retrieval, organized libraries, and clear privacy controls inside a conversational assistant.',
+      steps: [],
+      challenges: '',
+      takeaway:
+        'To create an intelligent personal knowledge assistant that transforms scattered information into an organized, searchable and interactive memory system.',
+    },
+  },
 ];
+
